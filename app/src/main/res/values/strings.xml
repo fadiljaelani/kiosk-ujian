@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Ujian SMKKU</string>
+    <string name="not_device_owner">You are not device owner</string>
+    <string name="device_owner">You are admin!</string>
+    <string name="stop_lock_task">Keluar Dari Mode Ujian</string>
+    <string name="start_lock_task">Masuk Mode Ujian</string>
+    <string name="alamat_ujian">https://ujian.smkn1kutasari.sch.id</string>
+</resources>
