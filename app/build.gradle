@@ -2,14 +2,15 @@ apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
 
 android {
-    compileSdkVersion rootProject.ext.compileSdkVersion
+    compileSdk 35
+    buildToolsVersion = "34.0.0"
     defaultConfig {
         applicationId "id.sch.smkn1kutasari.ujian"
-        minSdkVersion 21
+        minSdkVersion 23
         //noinspection OldTargetApi
-        targetSdkVersion 33
-        versionCode 4
-        versionName "1.4"
+        targetSdkVersion 34
+        versionCode 6
+        versionName "2.1"
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
@@ -20,6 +21,10 @@ android {
     }
     buildFeatures {
         viewBinding true
+        buildConfig true
+    }
+    kotlinOptions {
+        jvmTarget = "1.8"
     }
     namespace 'id.sch.smkn1kutasari.ujian'
 }
@@ -29,9 +34,9 @@ dependencies {
     //noinspection GradleDependency
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"
     //noinspection GradleDependency
-    implementation "androidx.appcompat:appcompat:$rootProject.ext.supportLibVersion"
-    implementation "androidx.constraintlayout:constraintlayout:2.1.4"
-    implementation "com.google.android.material:material:1.10.0"
+    implementation "androidx.appcompat:appcompat:1.7.0"
+    implementation "androidx.constraintlayout:constraintlayout:2.2.1"
+    implementation "com.google.android.material:material:1.12.0"
     implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.1.0"
-    implementation "com.squareup.okhttp3:okhttp:4.10.0"
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
 }

@@ -84,7 +84,7 @@ class MainActivity : AppCompatActivity() {
             // Jika koneksi berhasil, maka kembalikan `true`
             connection.connect()
             true
-        } catch (e: IOException) {
+        } catch (_: IOException) {
             // Jika koneksi gagal, maka kembalikan `false`
             false
         }

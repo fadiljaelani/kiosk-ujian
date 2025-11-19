@@ -1,11 +1,11 @@
 buildscript {
-    ext.kotlin_version = '1.7.0'
+    ext.kotlin_version = '2.0.21'
     repositories {
         google()
         mavenCentral()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.2.0'
+        classpath 'com.android.tools.build:gradle:8.13.1'
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
     }
 }
@@ -18,8 +18,8 @@ allprojects {
 }
 
 ext {
-    compileSdkVersion = 33
-    supportLibVersion = '1.5.1'
+    compileSdkVersion = 34
+    supportLibVersion = '1.7.0'
 }
 
 tasks.register('clean', Delete) {

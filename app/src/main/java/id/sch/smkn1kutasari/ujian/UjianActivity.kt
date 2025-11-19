@@ -48,14 +48,7 @@ class UjianActivity : AppCompatActivity() {
         }
 
         binding.webView.webViewClient = MyWebViewClient(this)
-        swipe = findViewById(R.id.swipe)
-        swipe.isRefreshing = binding.webView.scrollY == 0
-        binding.webView.webChromeClient = object : WebChromeClient() {
-            override fun onProgressChanged(view: WebView, newProgress: Int) {
-                swipe.isRefreshing = binding.webView.progress != 100
-            }
-        }
-        swipe.setOnRefreshListener { binding.webView.reload() }
+
         binding.webView.setBackgroundColor(Color.TRANSPARENT)
         binding.webView.settings.javaScriptEnabled = true
         binding.webView.settings.domStorageEnabled = true
@@ -63,6 +56,7 @@ class UjianActivity : AppCompatActivity() {
         binding.webView.clearHistory()
         binding.webView.clearCache(true)
         binding.webView.loadUrl(getString(R.string.alamat_ujian))
+
         val webSettings: WebSettings = binding.webView.settings
         ua = webSettings.userAgentString
         binding.webView.settings.userAgentString = "$ua Apk/$VERSION_NAME (SMKKU;$VERSION_CODE;$VERSION_NAME)"
@@ -74,8 +68,14 @@ class UjianActivity : AppCompatActivity() {
             request.setNotificationVisibility(
                 DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED
             )
-            val fileName =
-                URLUtil.guessFileName(url, contentDescription, mimetype)
+            val guessedFileName = URLUtil.guessFileName(url, contentDescription, mimetype)
+
+            val fileName = if (guessedFileName.endsWith(".bin") && mimetype == "application/vnd.android.package-archive") {
+                guessedFileName.replace(".bin", ".apk")
+            } else {
+                guessedFileName
+            }
+
             request.setDestinationInExternalPublicDir(
                 Environment.DIRECTORY_DOWNLOADS,
                 fileName
@@ -86,6 +86,31 @@ class UjianActivity : AppCompatActivity() {
                 applicationContext, "Downloading File",
                 Toast.LENGTH_LONG
             ).show()
+        }
+
+        swipe = findViewById(R.id.swipe)
+        swipe.isRefreshing = false
+        swipe.setOnRefreshListener {
+            binding.webView.loadUrl(binding.webView.url ?: getString(R.string.alamat_ujian))
+        }
+        binding.webView.webChromeClient = object : WebChromeClient() {
+            override fun onProgressChanged(view: WebView, newProgress: Int) {
+                if (newProgress == 100) {
+                    swipe.isRefreshing = false
+                }
+            }
+        }
+        binding.webView.setOnScrollChangeListener { _, _, scrollY, _, _ ->
+            swipe.isEnabled = scrollY == 0
+
+            if (scrollY > 0 && swipe.isRefreshing) {
+                swipe.isRefreshing = false
+            }
+        }
+
+        binding.btRefreshWebView.setOnClickListener {
+//            binding.webView.loadUrl(binding.webView.url ?: getString(R.string.alamat_ujian))
+//            swipe.isRefreshing = true
         }
     }
 
@@ -119,7 +144,7 @@ class UjianActivity : AppCompatActivity() {
 
     private fun run() {
         val request = Request.Builder()
-            .url(getString(R.string.alamat_ujian)+"/api/lock-screen")
+            .url("https://ujian.smkn1kutasari.sch.id/api/lock-screen")
             .build()
 
         client.newCall(request).enqueue(object : Callback {
